@@ -1,0 +1,133 @@
+---
+import { aiIntro, aiPrinciples, aiProjects } from '../../data/ai';
+---
+
+<section class="hero">
+  <h1><span class="line"><span>{aiIntro.title}</span></span></h1>
+  <p class="sub">{aiIntro.subtitle}</p>
+</section>
+
+<section class="wrap">
+  <h2 class="section">How I work</h2>
+  <div class="principles">
+    {aiPrinciples.map((p, i) => (
+      <article class="principle" style={`--reveal-i: ${i}`} data-reveal>
+        <span class="num">0{i + 1}</span>
+        <h3>{p.title}</h3>
+        <p>{p.text}</p>
+      </article>
+    ))}
+  </div>
+
+  <h2 class="section">What I made</h2>
+  <div class="projects">
+    {aiProjects.map((p, i) => (
+      <article class="project" style={`--a: ${p.accent}; --b: ${p.accent2}; --reveal-i: ${i}`} data-reveal>
+        <div class="meta">
+          <span class="tag">{p.tag}</span>
+          <span class="status">{p.status}</span>
+        </div>
+        <h3>{p.title}</h3>
+        <p class="lead">{p.text}</p>
+        <ul>
+          {p.points.map((pt) => <li>{pt}</li>)}
+        </ul>
+        {p.href && <a class="link" href={p.href} target="_blank" rel="noopener">{p.linkLabel} <span aria-hidden="true">↗</span></a>}
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .hero { text-align: center; padding: clamp(48px, 7vw, 90px) 24px 0; }
+  h1 { margin: 0; font-weight: 700; font-size: clamp(48px, 7vw, 96px); line-height: 1; letter-spacing: -0.02em; }
+  .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .line > span {
+    display: inline-block;
+    background: linear-gradient(100deg, #fff 30%, #b9a6ff 50%, #ffd1a6 65%, #fff 80%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation:
+      rise var(--dur-slow) var(--ease-out) 150ms both,
+      sheen 6s ease-in-out 1.2s infinite;
+  }
+  .sub {
+    max-width: 640px;
+    margin: clamp(16px, 2vw, 24px) auto 0;
+    font-weight: 500;
+    font-size: clamp(17px, 1.6vw, 22px);
+    line-height: 1.4;
+    color: var(--w-50);
+    animation: fade-up var(--dur-slow) var(--ease-out) 350ms both;
+  }
+
+  .wrap { max-width: 1200px; margin: clamp(56px, 7vw, 100px) auto 0; padding: 0 24px; }
+  .section { margin: 0 0 24px; font-size: 28px; letter-spacing: -0.01em; }
+  .section:not(:first-child) { margin-top: 80px; }
+
+  .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .principle {
+    padding: 28px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, var(--bw-15), var(--bw-10));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+  .num { font-size: 13px; letter-spacing: 0.08em; color: var(--w-50); }
+  .principle h3 { margin: 10px 0 8px; font-size: 22px; line-height: 1.2; }
+  .principle p { margin: 0; color: var(--w-60); line-height: 1.5; }
+
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .project {
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    border-radius: 28px;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--a) 22%, #0d0d10), #0d0d10 60%);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .tag { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: color-mix(in srgb, var(--a) 60%, white); }
+  .status {
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .project h3 { margin: 16px 0 10px; font-size: 32px; line-height: 1.1; letter-spacing: -0.01em; }
+  .lead { margin: 0; color: var(--w-80); line-height: 1.5; }
+  ul { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  li { position: relative; padding-left: 20px; color: var(--w-60); line-height: 1.45; font-size: 15px; }
+  li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--a), var(--b));
+  }
+  .link {
+    align-self: flex-start;
+    margin-top: 28px;
+    padding: 8px 20px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.12);
+    font-weight: 700;
+    font-size: 14px;
+    transition: background var(--dur) var(--ease-out);
+  }
+  .link:hover { background: var(--a); }
+
+  @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes sheen { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+  @media (max-width: 800px) {
+    .principles, .projects { grid-template-columns: 1fr; }
+    .project { padding: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .line > span, .sub { animation: none; } }
+</style>
