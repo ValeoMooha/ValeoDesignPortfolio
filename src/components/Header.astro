@@ -4,13 +4,14 @@ import avatar from '../assets/AvatarValeoGIF.gif';
 import { socials } from '../data/socials';
 
 interface Props {
-  current?: 'work' | 'tools' | 'about' | 'contact';
+  current?: 'work' | 'tools' | 'ai' | 'about' | 'contact';
 }
 const { current = 'work' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const items = [
   { id: 'work', label: 'Work', href: base + '/' },
   { id: 'tools', label: 'Tools', href: base + '/tools/' },
+  { id: 'ai', label: 'AI', href: base + '/ai/' },
   { id: 'about', label: 'About', href: base + '/about/' },
 ];
 ---
